@@ -1,56 +1,75 @@
-# sv
+# Mailora Auth
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Sign in, sign up and password reset screens for **Mailora**, an email workflow app. Built with SvelteKit, Svelte 5 and TypeScript.
 
-## Creating a project
+**🔗 Live demo: [mailora-auth.netlify.app](https://mailora-auth.netlify.app/login)**
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Pages
 
-```sh
-# create a new project
-npx sv create my-app
-```
+| Page            | Live                                                                            | What it does                                                                                  |
+| --------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Sign in         | [/login](https://mailora-auth.netlify.app/login)                                | Email and password, "keep me signed in", social sign-in, auto-playing product slider          |
+| Sign up         | [/signup](https://mailora-auth.netlify.app/signup)                              | Two steps: email first, then name and password (with a strength meter) and terms              |
+| Forgot password | [/forgot-password](https://mailora-auth.netlify.app/forgot-password)            | Request a one-time code by email, with a resend cooldown                                      |
 
-To recreate this project with the same configuration:
+Any other URL redirects to sign in.
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --install bun auth-design
-```
+## Features
 
-## Adding features
+- **Social sign-in** with Google, Microsoft, Apple and Yahoo. On sign in, each icon expands to show its name on hover.
+- **Form validation** with inline error messages that slide in under the field.
+- **Animation throughout:** staggered page entrances, cross-fades between pages (View Transitions), floating illustrations and button micro-interactions. All of it respects the system "reduce motion" setting.
+- **Fits the screen:** every page is exactly one viewport tall on any device. Spacing scales with screen height, and only the form scrolls on very small screens.
+- **Responsive:** split layout on desktop, form-only on tablets and phones.
+- **Accessible:** labelled inputs, `aria-invalid` errors, keyboard focus styles, and a show/hide password toggle.
 
-Add features to your project with `sv add`:
+## Tech stack
 
-```sh
-npx sv add
-```
+- [SvelteKit](https://svelte.dev/docs/kit) and [Svelte 5](https://svelte.dev) (runes)
+- TypeScript
+- Plain CSS with custom properties (no UI framework)
+- [Iconify](https://iconify.design) for brand icons
+- [Bun](https://bun.sh) as the package manager
+- Deployed on [Netlify](https://www.netlify.com)
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Getting started
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+git clone https://github.com/oluwaseun246/auth-design.git
+cd auth-design
+bun install
+bun run dev
 ```
 
-## Building
+Then open http://localhost:5173.
 
-To create a production version of your app:
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `bun run dev`     | Start the dev server                 |
+| `bun run build`   | Build for production                 |
+| `bun run preview` | Preview the production build         |
+| `bun run check`   | Type-check the project               |
 
-```sh
-npm run build
+## Project structure
+
+```
+src/
+├── app.css                    # Colors, shared form styles and animations
+├── lib/
+│   ├── brand.ts               # App and company name, used everywhere
+│   ├── validation.ts          # Email and password-strength checks
+│   ├── assets/                # Logo, illustrations and backgrounds (SVG)
+│   └── components/            # AuthShell, PromoPanel, TextField, PasswordField, SocialButtons, Logo
+└── routes/
+    ├── (card)/                # Pages that share the header, footer and card layout
+    │   ├── login/
+    │   └── forgot-password/
+    ├── signup/                # Full-screen split layout
+    └── [...rest]/             # Redirects unknown URLs to /login
 ```
 
-You can preview the production build with `npm run preview`.
+To rename the product, change `APP_NAME` in `src/lib/brand.ts`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Status
+
+This is a front-end design project. The forms validate input but aren't connected to a backend yet, so no accounts are created, and the social buttons don't sign anyone in. Each place a real request belongs is marked with a `TODO` in the code.
