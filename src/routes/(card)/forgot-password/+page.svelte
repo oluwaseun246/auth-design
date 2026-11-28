@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/brand.js';
 	import AuthShell from '#lib/components/AuthShell.svelte';
 	import TextField from '#lib/components/TextField.svelte';
 	import { isEmail } from '#lib/validation.js';
@@ -41,7 +42,7 @@
 </script>
 
 <svelte:head>
-	<title>Forgot password · Kyrier</title>
+	<title>Forgot password · {APP_NAME}</title>
 </svelte:head>
 
 {#if !sent}

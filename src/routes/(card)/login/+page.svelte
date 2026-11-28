@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/brand.js';
 	import AuthShell from '#lib/components/AuthShell.svelte';
 	import TextField from '#lib/components/TextField.svelte';
 	import PasswordField from '#lib/components/PasswordField.svelte';
@@ -34,7 +35,7 @@
 </script>
 
 <svelte:head>
-	<title>Sign in · Kyrier</title>
+	<title>Sign in · {APP_NAME}</title>
 </svelte:head>
 
 <AuthShell title="Sign in" subtitle="to access Mail">
@@ -75,5 +76,5 @@
 
 	<SocialButtons heading="Sign in using" />
 
-	<p class="switch-text">Don't have a Kyrier account? <a href="/signup">Sign Up</a></p>
+	<p class="switch-text">Don't have a {APP_NAME} account? <a href="/signup">Sign Up</a></p>
 </AuthShell>

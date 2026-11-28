@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME, COMPANY_NAME } from '#lib/brand.js';
 	import { tick } from 'svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import TextField from '#lib/components/TextField.svelte';
@@ -77,21 +78,21 @@
 </script>
 
 <svelte:head>
-	<title>Create account · Kyrier</title>
+	<title>Create account · {APP_NAME}</title>
 </svelte:head>
 
 <div class="signup">
 	<main class="form-side">
 		<div class="content stagger">
-			<a href="/login" class="brand" aria-label="Kyrier home">
-				<Logo size={44} />
-				<span>Kyrier</span>
+			<a href="/login" class="brand" aria-label="{APP_NAME} home">
+				<Logo size={28} />
+				<span>{APP_NAME}</span>
 			</a>
 
 			{#if step === 'email'}
-				<h1>Create your kyrier account</h1>
+				<h1>Create your {APP_NAME} account</h1>
 				<p class="subtitle">
-					Join Kyrier to simplify your communication and stay productive with one connected
+					Join {APP_NAME} to simplify your communication and stay productive with one connected
 					workspace.
 				</p>
 
@@ -183,7 +184,7 @@
 				</form>
 			{/if}
 
-			<p class="switch-text">Already have Kyrier account? <a href="/login">Sign In</a></p>
+			<p class="switch-text">Already have {APP_NAME} account? <a href="/login">Sign In</a></p>
 		</div>
 
 		<footer class="content fade-in">
@@ -191,22 +192,22 @@
 			<span class="sep" aria-hidden="true"></span>
 			<button type="button" class="text-link">Privacy Policy</button>
 			<span class="sep" aria-hidden="true"></span>
-			<span>© {year}, Kyrier Corporation Pvt. Ltd.</span>
+			<span>© {year}, {COMPANY_NAME}</span>
 		</footer>
 	</main>
 
 	<aside class="panel" style="background-image: url({panelBg})">
-		<h2>Ready to simplify your email workflow? Join Kyrier today.</h2>
+		<h2>Ready to simplify your email workflow? Join {APP_NAME} today.</h2>
 
 		<div class="social-proof">
 			<img src={avatars} alt="" width="135" height="53" />
-			<p>Join teams working smarter with Kyrier</p>
+			<p>Join teams working smarter with {APP_NAME}</p>
 		</div>
 
 		<img
 			class="illustration"
 			src={illustration}
-			alt="Kyrier workspace preview showing an email onboarding workflow with email, contact and task counts"
+			alt="{APP_NAME} workspace preview showing an email onboarding workflow with email, contact and task counts"
 			width="413"
 			height="328"
 		/>
@@ -260,10 +261,6 @@
 
 	.brand:hover {
 		text-decoration: none;
-	}
-
-	.brand :global(svg) {
-		border-radius: 10px;
 	}
 
 	h1 {

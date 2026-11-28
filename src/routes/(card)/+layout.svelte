@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME, COMPANY_NAME } from '#lib/brand.js';
 	import Logo from '#lib/components/Logo.svelte';
 
 	let { children } = $props();
@@ -7,9 +8,9 @@
 
 <div class="page">
 	<header>
-		<a href="/login" class="brand" aria-label="Kyrier home">
+		<a href="/login" class="brand" aria-label="{APP_NAME} home">
 			<Logo />
-			<span>Kyrier</span>
+			<span>{APP_NAME}</span>
 		</a>
 		<button type="button" class="text-link support">
 			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -29,7 +30,7 @@
 		<span class="sep" aria-hidden="true"></span>
 		<button type="button" class="text-link">Privacy Policy</button>
 		<span class="sep" aria-hidden="true"></span>
-		<span>© {year}, Kyrier Corporation Pvt. Ltd.</span>
+		<span>© {year}, {COMPANY_NAME}</span>
 	</footer>
 </div>
 
